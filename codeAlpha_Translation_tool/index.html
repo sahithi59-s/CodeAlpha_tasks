@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Language Translator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>🌐 Language Translator</h1>
+
+    <!-- Translator Box -->
+    <section class="translator-box">
+      
+      <!-- Source Section -->
+      <article class="text-section">
+        <header class="section-header">
+          <label for="source-lang">From:</label>
+          <select id="source-lang" aria-label="Source language">
+            <option value="auto">Detect Language</option>
+            <option value="en">English</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="it">Italian</option>
+            <option value="pt">Portuguese</option>
+            <option value="ru">Russian</option>
+            <option value="ja">Japanese</option>
+            <option value="ko">Korean</option>
+            <option value="zh">Chinese</option>
+            <option value="ar">Arabic</option>
+            <option value="hi">Hindi</option>
+            <option value="nl">Dutch</option>
+            <option value="pl">Polish</option>
+            <option value="tr">Turkish</option>
+          </select>
+        </header>
+        <textarea 
+          id="source-text" 
+          placeholder="Enter text to translate..."
+          rows="6"
+          aria-label="Source text"
+        ></textarea>
+        <p class="char-count">
+          <span id="char-counter">0</span> / 5000 characters
+        </p>
+      </article>
+
+      <!-- Swap Button -->
+      <button id="swap-btn" class="swap-btn" title="Swap languages" aria-label="Swap languages">
+        ⇄
+      </button>
+
+      <!-- Target Section -->
+      <article class="text-section">
+        <header class="section-header">
+          <label for="target-lang">To:</label>
+          <select id="target-lang" aria-label="Target language">
+            <option value="es">Spanish</option>
+            <option value="en">English</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="it">Italian</option>
+            <option value="pt">Portuguese</option>
+            <option value="ru">Russian</option>
+            <option value="ja">Japanese</option>
+            <option value="ko">Korean</option>
+            <option value="zh">Chinese</option>
+            <option value="ar">Arabic</option>
+            <option value="hi">Hindi</option>
+            <option value="nl">Dutch</option>
+            <option value="pl">Polish</option>
+            <option value="tr">Turkish</option>
+          </select>
+        </header>
+        <textarea 
+          id="target-text" 
+          placeholder="Translation will appear here..."
+          rows="6"
+          readonly
+          aria-label="Translated text"
+        ></textarea>
+        <div class="action-buttons">
+          <button id="copy-btn" class="action-btn" title="Copy translation" aria-label="Copy translation">
+            📋 Copy
+          </button>
+          <button id="speak-btn" class="action-btn" title="Listen to translation" aria-label="Listen to translation">
+            🔊 Listen
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Translate Button -->
+    <button id="translate-btn" class="translate-btn" aria-label="Translate text">
+      Translate
+    </button>
+
+    <!-- Loading State -->
+    <div id="loading" class="loading hidden" role="status" aria-live="polite">
+      <div class="spinner"></div>
+      <span>Translating...</span>
+    </div>
+
+    <!-- Error Message -->
+    <div id="error-message" class="error-message hidden" role="alert"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
